@@ -215,10 +215,23 @@ const Home = () => {
         <motion.div 
           animate={{ y: [0, 15, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          style={{ position: 'absolute', bottom: '40px', left: '50%', transform: 'translateX(-50%)', opacity: 0.3, fontSize: '10px', letterSpacing: '0.2em', fontWeight: '800' }}
+          style={{ 
+            position: 'absolute', 
+            bottom: '40px', 
+            left: '0',
+            right: '0',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            opacity: 0.3, 
+            fontSize: '10px', 
+            letterSpacing: '0.2em', 
+            fontWeight: '800',
+            pointerEvents: 'none'
+          }}
         >
           DISCOVER MORE
-          <div style={{ width: '1px', height: '60px', backgroundColor: 'var(--color-primary)', margin: '15px auto' }} />
+          <div style={{ width: '1.5px', height: '60px', backgroundColor: 'var(--color-primary)', marginTop: '20px' }} />
         </motion.div>
       </section>
 
