@@ -62,86 +62,77 @@ const Home = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="page-container"
-      style={{ overflow: 'hidden' }}
     >
       {/* Hero Section */}
       <section style={{ 
-        height: 'calc(100vh - 90px)', 
+        minHeight: '92vh', 
         position: 'relative', 
         display: 'flex', 
+        flexDirection: 'column',
         alignItems: 'center', 
         justifyContent: 'center',
         textAlign: 'center',
         padding: '0 5%',
-        marginTop: '90px'
+        overflow: 'hidden'
       }}>
-        {/* Layer -20: Background Image (Zodiac) */}
-        <motion.div 
-          animate={{ rotate: 360 }}
-          transition={{ duration: 240, repeat: Infinity, ease: 'linear' }}
-          style={{
-            position: 'absolute',
-            width: '120vh',
-            height: '120vh',
-            opacity: 0.5,
-            zIndex: -20,
-            pointerEvents: 'none',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
-          <img 
-            src="/images/zodiac-wheel.png" 
-            alt="Zodiac Wheel" 
-            style={{ 
-              width: '85%', 
-              height: '85%', 
-              objectFit: 'contain', 
-              mixBlendMode: 'screen', // Removes black background
-              filter: 'contrast(1.2) brightness(0.8)',
-              WebkitMaskImage: 'radial-gradient(circle, black 40%, transparent 70%)',
-              maskImage: 'radial-gradient(circle, black 40%, transparent 70%)'
-            }} 
-          />
-        </motion.div>
-
-        {/* Layer -10: HUGE Background Watermark */}
+        {/* Layer -20: Background Image (Zodiac) - CRITICAL: FIXED CENTERING */}
         <div style={{
           position: 'absolute',
-          top: '45%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          fontSize: 'clamp(8rem, 25vw, 24rem)',
-          fontWeight: '900',
-          fontFamily: 'var(--font-serif)',
-          color: 'rgba(255, 255, 255, 0.08)',
-          whiteSpace: 'nowrap',
-          zIndex: -10,
-          pointerEvents: 'none',
-          letterSpacing: '-0.02em',
-          textTransform: 'uppercase'
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: -20,
+          pointerEvents: 'none'
         }}>
-          MAHAKAL
+          <motion.div 
+            animate={{ rotate: 360 }}
+            transition={{ duration: 240, repeat: Infinity, ease: 'linear' }}
+            style={{
+              width: 'max(110vh, 800px)',
+              height: 'max(110vh, 800px)',
+              opacity: 0.25,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            <img 
+              src="/images/zodiac-wheel.png" 
+              alt="Zodiac Wheel" 
+              style={{ 
+                width: '100%', 
+                height: '100%', 
+                objectFit: 'contain', 
+                mixBlendMode: 'screen',
+                filter: 'contrast(1.1) brightness(0.9)',
+                WebkitMaskImage: 'radial-gradient(circle, black 40%, transparent 75%)',
+                maskImage: 'radial-gradient(circle, black 40%, transparent 75%)'
+              }} 
+            />
+          </motion.div>
         </div>
 
-        {/* Layer 1: Foreground Content */}
-        <div style={{ maxWidth: '1100px', zIndex: 1, position: 'relative' }}>
+        {/* Foreground Content */}
+        <div style={{ maxWidth: '1100px', zIndex: 1, position: 'relative', marginTop: '100px' }}>
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1 }}
-            style={{ marginBottom: '24px' }}
+            style={{ marginBottom: '32px' }}
           >
              <span style={{ 
-                fontSize: '11px', 
+                fontSize: '12px', 
                 letterSpacing: '0.4em', 
                 color: 'var(--color-primary)', 
                 fontFamily: 'var(--font-sans)',
-                fontWeight: '800',
+                fontWeight: '900',
                 textTransform: 'uppercase',
                 background: 'rgba(255, 140, 0, 0.1)',
-                padding: '6px 16px',
+                padding: '8px 20px',
                 borderRadius: '4px'
               }}>
                 Sacred Wisdom for Modern Life
@@ -153,11 +144,11 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
             style={{ 
-              fontSize: 'clamp(2.5rem, 8vw, 5.2rem)', 
+              fontSize: 'clamp(2.8rem, 8.5vw, 5.5rem)', 
               marginBottom: '32px',
-              lineHeight: '1.1',
+              lineHeight: '1.05',
               fontWeight: '700',
-              textShadow: '0 20px 40px rgba(0,0,0,0.5)'
+              textShadow: '0 20px 50px rgba(0,0,0,0.8)'
             }}
           >
             आपल्या जीवनातील <span style={{ color: 'var(--color-primary-container)' }}>सर्व समस्यांचे</span> ज्योतिषीय समाधान
@@ -168,10 +159,10 @@ const Home = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
             style={{ 
-              fontSize: '19px', 
+              fontSize: '20px', 
               opacity: 0.7, 
-              maxWidth: '720px', 
-              margin: '0 auto 48px',
+              maxWidth: '750px', 
+              margin: '0 auto 56px',
               fontWeight: '400',
               lineHeight: '1.8'
             }}
@@ -183,10 +174,10 @@ const Home = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}
+            style={{ display: 'flex', gap: '24px', justifyContent: 'center', flexWrap: 'wrap' }}
           >
             <Link to="/booking" className="glass" style={{ 
-              padding: '20px 52px', 
+              padding: '24px 60px', 
               background: 'var(--color-primary-container)', 
               borderRadius: '9999px',
               fontWeight: '900',
@@ -194,44 +185,44 @@ const Home = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '12px',
-              boxShadow: '0 15px 40px rgba(255, 140, 0, 0.4)',
-              fontSize: '15px'
+              boxShadow: '0 20px 50px rgba(255, 140, 0, 0.4)',
+              fontSize: '17px'
             }}>
-              Book Consultation <ArrowRight size={18} />
+              Book Consultation <ArrowRight size={20} />
             </Link>
             <Link to="/services" className="glass" style={{ 
-              padding: '20px 52px', 
+              padding: '24px 60px', 
               borderRadius: '9999px',
               fontWeight: '900',
               border: '1px solid rgba(255, 255, 255, 0.15)',
               background: 'rgba(255, 255, 255, 0.05)',
-              fontSize: '15px'
+              fontSize: '17px'
             }}>
               View All Services
             </Link>
           </motion.div>
         </div>
 
+        {/* Discover More - Placed with enough margin to prevent overlap */}
         <motion.div 
-          animate={{ y: [0, 15, 0] }}
+          animate={{ y: [0, 12, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
           style={{ 
-            position: 'absolute', 
-            bottom: '40px', 
-            left: '0',
-            right: '0',
+            marginTop: '120px',
+            marginBottom: '60px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            opacity: 0.3, 
-            fontSize: '10px', 
-            letterSpacing: '0.2em', 
-            fontWeight: '800',
-            pointerEvents: 'none'
+            opacity: 0.2, 
+            fontSize: '11px', 
+            letterSpacing: '0.3em', 
+            fontWeight: '900',
+            pointerEvents: 'none',
+            textTransform: 'uppercase'
           }}
         >
           DISCOVER MORE
-          <div style={{ width: '1.5px', height: '60px', backgroundColor: 'var(--color-primary)', marginTop: '20px' }} />
+          <div style={{ width: '2px', height: '60px', backgroundColor: 'var(--color-primary)', marginTop: '20px', opacity: 0.5 }} />
         </motion.div>
       </section>
 
@@ -241,7 +232,7 @@ const Home = () => {
         display: 'grid', 
         gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', 
         gap: '40px',
-        background: 'rgba(5, 5, 5, 0.8)',
+        background: 'rgba(5, 5, 5, 1)',
         textAlign: 'center',
         borderTop: '1px solid rgba(255, 255, 255, 0.05)',
         borderBottom: '1px solid rgba(255, 255, 255, 0.05)'
@@ -259,7 +250,7 @@ const Home = () => {
       </section>
 
       {/* Divine Offerings Grid */}
-      <section style={{ padding: '140px 5%', position: 'relative' }}>
+      <section style={{ padding: '160px 5% 100px', position: 'relative' }}>
         <img 
           src="/images/sacred-pattern.png" 
           alt="Texture" 
@@ -284,7 +275,7 @@ const Home = () => {
 
         <div style={{ 
           display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', 
           gap: '30px',
           maxWidth: '1280px',
           margin: '0 auto'
@@ -297,8 +288,8 @@ const Home = () => {
               whileHover={{ y: -10, backgroundColor: 'rgba(255, 255, 255, 0.04)' }}
               className="glass"
               style={{
-                padding: '56px 48px',
-                borderRadius: '8px',
+                padding: '60px 48px',
+                borderRadius: '12px',
                 background: 'var(--color-surface-container-low)',
                 position: 'relative',
                 overflow: 'hidden',
@@ -341,12 +332,13 @@ const Home = () => {
             maxWidth: '1100px',
             margin: '0 auto',
             padding: '120px 60px',
-            borderRadius: '16px',
+            borderRadius: '20px',
             background: 'var(--color-surface-container-high)',
             textAlign: 'center',
             position: 'relative',
             overflow: 'hidden',
-            boxShadow: '0 60px 120px rgba(0, 0, 0, 0.6)'
+            boxShadow: '0 60px 120px rgba(0, 0, 0, 0.6)',
+            border: '1px solid rgba(255, 255, 255, 0.04)'
           }}
         >
           <div style={{ position: 'absolute', top: '-150px', right: '-150px', opacity: 0.05 }}>
